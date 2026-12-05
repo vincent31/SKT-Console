@@ -1,48 +1,18 @@
 #!/usr/bin/env python3
-
 import sys
-import json
-import configparser
-import socket
-import logging
-from console import Console
-from commands import Commands
+from config import get_config
+from commands import parse_command, execute_command
+from console import run_console
+from config import get_config
+from simvars import load_simvars
 
-# Configuration settings
-CONFIG_FILE = 'src/utils/config.ini'
-SIMVAR_FILE = 'src/utils/simvar.ini'
-LOG_FILE = 'skt_client.log'
+def main():
+    config = get_config()
+    simvars = load_simvars()
 
-# Set up logging
-logging.basicConfig(filename=LOG_FILE, level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
+    if config.get('test_mode', False):
+        print("Running in test mode.")
+    run_console(parse_command, execute_command, simvars)
 
-# Load configuration
-config = configparser.ConfigParser()
-config.read(CONFIG_FILE)
-
-# Load simulation variables
-simvars = configparser.ConfigParser()
-simvars.read(SIMVAR_FILE)
-
-# Setup UDP socket
-server_ip = config['DEFAULT']['ServerIP']
-server_port = config['DEFAULT']['ServerPort']
-socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-
-# Initialize console and commands
-console = Console()
-commands = Commands(simvars, socket)
-
-# Main loop
-try:
-    while True:
-        command = console.get_command()
-        if command is None:
-            break
-        response = commands.execute(command)
-        console.display_response(response)
-except KeyboardInterrupt:
-    print('Exiting program...')
-finally:
-    socket.close()
-    logging.info('Program exited')
+if __name__ == "__main__":
+    sys.exit(main())

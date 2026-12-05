@@ -1,0 +1,22 @@
+
+
+Powershell
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+
+https://github.com/vincent31/SKT-Console.git
+
+.venv\Scripts\activate
+
+
+python -m pip install --upgrade pip
+python -m pip install ollama
+
+
+Can you read the specification spec/Spec_EN.md and start the developpment
+
+
+Lis le fichier spec/Spec_EN.md et crée la structure du projet Python.
+
+dans le fichier src/config.py transforme le code pour en faire une fonction qui lit le fichier spec/config.ini et retourne la valeur de HOST et PORT

@@ -1,0 +1,14 @@
+Exécution et gestion des modèles
+ollama run <modele> : Télécharge (si absent) et lance un modèle en mode interactif.
+ollama pull <modele> : Télécharge un modèle sans le lancer.
+ollama list (ou ollama ls) : Liste les modèles installés localement.
+ollama show <modele> : Affiche les informations, paramètres et détails d'un modèle.
+ollama rm <modele> : Supprime un modèle local.
+ollama create <nom> -f Modelfile : Crée un modèle personnalisé à partir d'un Modelfile. 
+
+quelllm.fr
+ +3
+Serveur et surveillance
+ollama serve : Démarre le serveur Ollama en arrière-plan (utile si non lancé comme service).
+ollama ps : Affiche les modèles actuellement chargés en mémoire (RAM/VRAM).
+ollama stop <modele> : Décharge un modèle actif de la mémoire. 

@@ -1,0 +1,6 @@
+
+
+
+nvidia-smi
+
+nvidia_uvm 
