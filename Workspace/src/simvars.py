@@ -1,20 +1,17 @@
-import configparser
+import re
+from pathlib import Path
 
-def load_simvars():
-    config = configparser.ConfigParser()
-    config.read('src/utils/simvars.ini')
-    simvars = {}
-    for section in config.sections():
-        for key, value in config.items(section):
-            simvars[key.upper()] = int(value)
-            print(f"Loaded {key}: {value}")
-    return simvars
+LINE_RE = re.compile(r"^\s*\[([^]]+)\]\s*=\s*\[([^]]+)\]\s*$")
 
-def main():
-    simvars = load_simvars()
-    print("Loaded simulation variables:")
-    for key, value in simvars.items():
-        print(f"{key}: {value}")
-
-if __name__ == "__main__":
-    main()
+def load_simvars(path: Path) -> dict[str, int]:
+    result: dict[str, int] = {}
+    for number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith(("#", ";")):
+            continue
+        match = LINE_RE.match(line)
+        if not match:
+            raise ValueError(f"Invalid simvar line {number}: {raw}")
+        name, sid = match.groups()
+        result[name.upper()] = int(sid)
+    return result

@@ -1,0 +1,21 @@
+2026-12-04 16:12:50,080 INFO main_window - command=GET args=('ALTITUDE',) frame=b'GET 1'
+2026-12-04 16:12:50,080 INFO main_window - response=OK SID=1 VALUE=0
+2026-12-04 16:12:59,167 INFO main_window - command=GET args=('GEAR',) frame=b'GET 4'
+2026-12-04 16:12:59,168 INFO main_window - response=OK SID=4 VALUE=0
+2026-12-04 16:17:49,518 INFO main_window - command=GET args=('ALTITUDE',) frame=b'GET 1'
+2026-12-04 16:17:49,518 INFO main_window - response=OK SID=1 VALUE=0
+2026-12-04 16:17:56,750 INFO main_window - command=GET args=('GEAR',) frame=b'GET 4'
+2026-12-04 16:17:56,750 INFO main_window - response=OK SID=4 VALUE=0
+2026-12-04 16:18:07,134 INFO main_window - command=SET args=('ALTITUDE', '235') frame=b'SET 1 235'
+2026-12-04 16:18:07,134 INFO main_window - response=OK SID=1 VALUE=235
+2026-12-05 18:22:16,927 INFO main_window - command=GET args=('ALTITUDE',) frame=b'GET 1'
+2026-12-05 18:22:16,928 INFO main_window - response=OK SID=1 VALUE=0
+2026-12-05 18:22:35,751 ERROR main_window - Processing error
+Traceback (most recent call last):
+  File "C:\DevIA\FSK-Console\src\main_window.py", line 53, in execute
+    command = parse_command(line)
+  File "C:\DevIA\FSK-Console\src\commands.py", line 25, in parse_command
+    raise CommandError("Usage: set <variable> <value>")
+commands.CommandError: Usage: set <variable> <value>
+2026-12-05 18:22:42,263 INFO main_window - command=SET args=('ALTITUDE', '256') frame=b'SET 1 256'
+2026-12-05 18:22:42,264 INFO main_window - response=OK SID=1 VALUE=256
