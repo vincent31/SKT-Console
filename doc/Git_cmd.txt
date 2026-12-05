@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "udpate"
+
+git remote add origin https://github.com/vincent31/SKT-Console.git
+git push -u origin main

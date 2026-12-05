@@ -6,7 +6,8 @@ WORKSPACE_DIR = (BASE_DIR / "workspace").resolve()
  
 #MODEL_NAME = "gemma4:latest"
 #MODEL_NAME = "Qwen2.5-coder"
-MODEL_NAME = "qwen2.5-agent"
+#MODEL_NAME = "qwen2.5-agent"
+MODEL_NAME = "qwen2.5-agent-32k"
 
 NUM_CTX = 32256
 

@@ -24,5 +24,6 @@ fichier: qwen2.5-code-agent.txt
 Puis exécutez:
     ollama create qwen2.5-agent -f Modelfile
 
-
+ollama create qwen2.5-agent-16k -f C:\DevAi\SKT-Console\agent\Doc_ollama\Gwen2.5-code-16K.txt
+ollama create qwen2.5-agent-32k -f C:\DevAi\SKT-Console\agent\Doc_ollama\Gwen2.5-code-32K.txt
     
