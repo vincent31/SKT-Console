@@ -12,3 +12,17 @@ Serveur et surveillance
 ollama serve : Démarre le serveur Ollama en arrière-plan (utile si non lancé comme service).
 ollama ps : Affiche les modèles actuellement chargés en mémoire (RAM/VRAM).
 ollama stop <modele> : Décharge un modèle actif de la mémoire. 
+
+
+A mettre dans un fichier
+
+    FROM qwen2.5:14b
+    PARAMETER num_ctx 16384
+
+fichier: qwen2.5-code-agent.txt
+
+Puis exécutez:
+    ollama create qwen2.5-agent -f Modelfile
+
+
+    

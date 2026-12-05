@@ -19,3 +19,11 @@ Traceback (most recent call last):
 commands.CommandError: Usage: set <variable> <value>
 2026-12-05 18:22:42,263 INFO main_window - command=SET args=('ALTITUDE', '256') frame=b'SET 1 256'
 2026-12-05 18:22:42,264 INFO main_window - response=OK SID=1 VALUE=256
+2026-12-05 22:41:55,181 INFO main_window - command=GET args=('GEAR',) frame=b'GET 4'
+2026-12-05 22:41:55,181 INFO main_window - response=OK SID=4 VALUE=0
+2026-12-05 22:42:38,047 INFO main_window - command=GET args=('GEAR',) frame=b'GET 4'
+2026-12-05 22:42:38,047 INFO main_window - response=OK SID=4 VALUE=0
+2026-12-05 22:42:43,710 INFO main_window - command=GET args=('gear',) frame=b'GET 4'
+2026-12-05 22:42:43,710 INFO main_window - response=OK SID=4 VALUE=0
+2026-12-05 22:54:55,231 INFO main_window - command=GET args=('gear',) frame=b'GET 4'
+2026-12-05 22:54:55,231 INFO main_window - response=OK SID=4 VALUE=0
